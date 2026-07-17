@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GNZ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Oswald',sans-serif;
+    background:#050505;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    backdrop-filter:blur(15px);
+    background:rgba(0,0,0,.2);
+    z-index:999;
+}
+
+.logo-nav{
+    height:40px;
+}
+
+nav ul{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    letter-spacing:2px;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+    padding:20px;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,.65),
+        rgba(0,0,0,.75)
+    ),
+    url("fondo.jpg");
+
+    background-size:cover;
+    background-position:center;
+
+    transform:scale(1.08);
+
+    filter:
+    blur(6px)
+    brightness(.75);
+
+    z-index:-2;
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+
+    background:
+    radial-gradient(
+        circle,
+        transparent 15%,
+        rgba(0,0,0,.45) 100%
+    );
+
+    z-index:-1;
+}
+
+/* LOGO */
+
+.logo-principal{
+
+    width:min(500px,85vw);
+
+    filter:
+    brightness(1.1)
+    contrast(1.15)
+    drop-shadow(0 0 45px rgba(255,255,255,.15));
+
+    margin-bottom:40px;
+
+    animation:entradaLogo 1s ease;
+}
+
+@keyframes entradaLogo{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* BOTONES */
+
+.btn-reserva,
+.btn-contacto{
+
+    position:relative;
+
+    display:block;
+
+    text-align:center;
+
+    text-decoration:none;
+
+    color:white;
+
+    background:#000;
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+    transition:.3s;
+}
+
+.btn-reserva{
+
+    padding:18px 55px;
+
+    letter-spacing:4px;
+
+    animation:pulse 2s infinite;
+}
+
+.btn-reserva:hover,
+.btn-contacto:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 0 30px rgba(255,255,255,.18);
+}
+
+.btn-reserva::before,
+.btn-contacto::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:-150%;
+
+    width:70%;
+    height:100%;
+
+    background:
+    linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.25),
+        transparent
+    );
+
+    transition:.8s;
+}
+
+.btn-reserva:hover::before,
+.btn-contacto:hover::before{
+    left:150%;
+}
+
+@keyframes pulse{
+
+    0%{
+        box-shadow:0 0 0 rgba(255,255,255,0);
+    }
+
+    50%{
+        box-shadow:0 0 30px rgba(255,255,255,.18);
+    }
+
+    100%{
+        box-shadow:0 0 0 rgba(255,255,255,0);
+    }
+}
+
+/* CONTACTO */
+
+.contacto{
+    padding:80px 20px;
+    text-align:center;
+}
+
+.contacto h2{
+    font-size:2rem;
+    letter-spacing:4px;
+    margin-bottom:20px;
+}
+
+.contacto p{
+    color:#c0c0c0;
+    margin:12px 0;
+}
+
+.botones-contacto{
+
+    width:100%;
+    max-width:550px;
+
+    margin:35px auto 0;
+
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.btn-contacto{
+
+    width:100%;
+
+    padding:20px;
+
+    font-size:1rem;
+
+    letter-spacing:2px;
+}
+
+/* BOTON FLOTANTE */
+
+.whatsapp-float{
+
+    position:fixed;
+
+    bottom:20px;
+    right:20px;
+
+    width:65px;
+    height:65px;
+
+    border-radius:50%;
+
+    background:#111;
+
+    color:white;
+
+    text-decoration:none;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    font-size:30px;
+
+    z-index:9999;
+
+    box-shadow:
+    0 0 25px rgba(255,255,255,.15);
+
+    animation:floatPulse 2s infinite;
+}
+
+@keyframes floatPulse{
+
+    0%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+    100%{transform:scale(1);}
+}
+
+/* FOOTER */
+
+footer{
+    padding:25px;
+    text-align:center;
+    color:#555;
+    border-top:1px solid #111;
+}
+
+/* CELULAR */
+
+@media(max-width:768px){
+
+    nav ul{
+        display:none;
+    }
+
+    .logo-principal{
+        width:90%;
+    }
+
+    .btn-reserva{
+        padding:16px 35px;
+        letter-spacing:2px;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+
+<img src="logo.png" class="logo-nav" alt="GNZ">
+
+<ul>
+    <li><a href="#">Inicio</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+</ul>
+
+</nav>
+
+<section class="hero">
+
+<img src="logo.png" class="logo-principal" alt="GNZ">
+
+<a
+class="btn-reserva"
+href="https://wa.me/56927680405"
+target="_blank">
+
+RESERVAR HORA
+
+</a>
+
+</section>
+
+<section id="contacto" class="contacto">
+
+<h2>CONTACTO</h2>
+
+<p>💈 Corte desde $5.000</p>
+
+<p>📱 +56 9 2768 0405</p>
+
+<p>📸 @gnz0.8</p>
+
+<div class="botones-contacto">
+
+<a
+class="btn-contacto"
+href="https://wa.me/56927680405"
+target="_blank">
+
+💬 RESERVAR POR WHATSAPP
+
+</a>
+
+<a
+class="btn-contacto"
+href="https://www.instagram.com/gnz0.8/"
+target="_blank">
+
+📸 @GNZ0.8
+
+</a>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 GNZ
+</footer>
+
+<a
+class="whatsapp-float"
+href="https://wa.me/56927680405"
+target="_blank">
+
+💬
+
+</a>
+
+</body>
+</html>
